@@ -26,7 +26,9 @@ function Browse() {
   const [min, setMin] = useState<string>(sp.min?.toString() ?? "");
   const [max, setMax] = useState<string>(sp.max?.toString() ?? "");
 
-  useEffect(() => { setQ(sp.q ?? ""); }, [sp.q]);
+  useEffect(() => {
+    setQ(sp.q ?? "");
+  }, [sp.q]);
 
   const { data: listings = [], isLoading } = useQuery({
     queryKey: ["listings", "browse", sp],
@@ -53,7 +55,11 @@ function Browse() {
 
   const submitSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    apply({ q: q || undefined, min: min ? Number(min) : undefined, max: max ? Number(max) : undefined });
+    apply({
+      q: q || undefined,
+      min: min ? Number(min) : undefined,
+      max: max ? Number(max) : undefined,
+    });
   };
 
   return (
@@ -65,9 +71,13 @@ function Browse() {
             <p className="eyebrow">The archive</p>
             <h1 className="display mt-2 text-5xl md:text-6xl">Browse.</h1>
           </div>
-          <form onSubmit={submitSearch} className="flex w-full max-w-md items-center border-b border-ink">
+          <form
+            onSubmit={submitSearch}
+            className="flex w-full max-w-md items-center border-b border-ink"
+          >
             <input
-              value={q} onChange={(e) => setQ(e.target.value)}
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
               placeholder="Search titles…"
               className="w-full bg-transparent py-2 text-sm outline-none placeholder:text-ink-soft/60"
             />
@@ -81,15 +91,21 @@ function Browse() {
               <p className="eyebrow">Category</p>
               <ul className="mt-4 space-y-2 text-sm">
                 <li>
-                  <button onClick={() => apply({ category: undefined })}
-                    className={sp.category ? "text-ink-soft hover:text-ink" : "border-b border-ink"}>
+                  <button
+                    onClick={() => apply({ category: undefined })}
+                    className={sp.category ? "text-ink-soft hover:text-ink" : "border-b border-ink"}
+                  >
                     All
                   </button>
                 </li>
                 {CATEGORIES.map((c) => (
                   <li key={c}>
-                    <button onClick={() => apply({ category: c })}
-                      className={sp.category === c ? "border-b border-ink" : "text-ink-soft hover:text-ink"}>
+                    <button
+                      onClick={() => apply({ category: c })}
+                      className={
+                        sp.category === c ? "border-b border-ink" : "text-ink-soft hover:text-ink"
+                      }
+                    >
                       {c}
                     </button>
                   </li>
@@ -101,13 +117,23 @@ function Browse() {
               <form onSubmit={submitSearch} className="mt-4 space-y-3 text-sm">
                 <label className="block">
                   <span className="text-xs text-ink-soft">Min</span>
-                  <input value={min} onChange={(e) => setMin(e.target.value)} type="number" min={0}
-                    className="mt-1 w-full border-b border-ink/40 bg-transparent py-1 outline-none focus:border-ink" />
+                  <input
+                    value={min}
+                    onChange={(e) => setMin(e.target.value)}
+                    type="number"
+                    min={0}
+                    className="mt-1 w-full border-b border-ink/40 bg-transparent py-1 outline-none focus:border-ink"
+                  />
                 </label>
                 <label className="block">
                   <span className="text-xs text-ink-soft">Max</span>
-                  <input value={max} onChange={(e) => setMax(e.target.value)} type="number" min={0}
-                    className="mt-1 w-full border-b border-ink/40 bg-transparent py-1 outline-none focus:border-ink" />
+                  <input
+                    value={max}
+                    onChange={(e) => setMax(e.target.value)}
+                    type="number"
+                    min={0}
+                    className="mt-1 w-full border-b border-ink/40 bg-transparent py-1 outline-none focus:border-ink"
+                  />
                 </label>
                 <button className="eyebrow border-b border-ink pb-0.5">Apply →</button>
               </form>
@@ -120,11 +146,19 @@ function Browse() {
             ) : listings.length === 0 ? (
               <div className="py-24 text-center">
                 <p className="display text-3xl">Nothing matches.</p>
-                <p className="mt-3 text-ink-soft">Try a different filter — or <Link to="/sell" className="border-b border-ink pb-0.5">list something yourself</Link>.</p>
+                <p className="mt-3 text-ink-soft">
+                  Try a different filter or{" "}
+                  <Link to="/sell" className="border-b border-ink pb-0.5">
+                    list something yourself
+                  </Link>
+                  .
+                </p>
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3">
-                {listings.map((l) => <ListingCard key={l.id} l={l as any} />)}
+                {listings.map((l) => (
+                  <ListingCard key={l.id} l={l as any} />
+                ))}
               </div>
             )}
           </div>

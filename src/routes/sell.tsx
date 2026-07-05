@@ -37,20 +37,35 @@ function Sell() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
-    if (files.length === 0) { toast.error("Add at least one image."); return; }
+    if (files.length === 0) {
+      toast.error("Add at least one image.");
+      return;
+    }
     setBusy(true);
     try {
       const urls = await Promise.all(files.map((f) => uploadListingImage(user.id, f)));
-      const { data, error } = await supabase.from("listings").insert({
-        seller_id: user.id, title, description: desc, price: Number(price),
-        category, location, brand: brand || null, images: urls,
-      }).select("id").single();
+      const { data, error } = await supabase
+        .from("listings")
+        .insert({
+          seller_id: user.id,
+          title,
+          description: desc,
+          price: Number(price),
+          category,
+          location,
+          brand: brand || null,
+          images: urls,
+        })
+        .select("id")
+        .single();
       if (error) throw error;
       toast.success("Listed.");
       navigate({ to: "/listings/$id", params: { id: data.id } });
     } catch (e: any) {
       toast.error(e.message || "Couldn't post listing");
-    } finally { setBusy(false); }
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -59,54 +74,113 @@ function Sell() {
       <div className="mx-auto max-w-3xl px-6 py-10 md:py-16">
         <p className="eyebrow">New listing</p>
         <h1 className="display mt-2 text-5xl">Sell an item.</h1>
-        <p className="mt-3 max-w-xl text-ink-soft">One item at a time. Clear photos, honest description — mention size and condition in the description.</p>
+        <p className="mt-3 max-w-xl text-ink-soft">
+          One item at a time. Clear photos and an honest description that mentions size and
+          condition.
+        </p>
 
         <form onSubmit={submit} className="mt-12 space-y-10">
           {/* IMAGES */}
           <div>
-            <p className="eyebrow">Photos <span className="normal-case tracking-normal text-ink-soft/70">— up to 4</span></p>
+            <p className="eyebrow">
+              Photos <span className="normal-case tracking-normal text-ink-soft/70">up to 4</span>
+            </p>
             <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
               {files.map((f, i) => (
                 <div key={i} className="relative aspect-square overflow-hidden bg-secondary">
                   <img src={URL.createObjectURL(f)} alt="" className="h-full w-full object-cover" />
-                  <button type="button" onClick={() => setFiles(files.filter((_, j) => j !== i))}
-                    className="absolute right-1 top-1 h-6 w-6 bg-ink text-paper text-xs">×</button>
+                  <button
+                    type="button"
+                    onClick={() => setFiles(files.filter((_, j) => j !== i))}
+                    className="absolute right-1 top-1 h-6 w-6 bg-ink text-paper text-xs"
+                  >
+                    ×
+                  </button>
                 </div>
               ))}
               {files.length < 4 && (
                 <label className="flex aspect-square cursor-pointer items-center justify-center border border-dashed border-ink/50 text-ink-soft hover:bg-secondary">
                   <span className="display text-3xl">+</span>
-                  <input type="file" accept="image/*" multiple hidden
-                    onChange={(e) => addFiles(e.target.files)} />
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    hidden
+                    onChange={(e) => addFiles(e.target.files)}
+                  />
                 </label>
               )}
             </div>
           </div>
 
-          <Field label="Title" value={title} onChange={setTitle} required placeholder="Vintage Levi's 501, dark wash" />
-          <Field label="Description" value={desc} onChange={setDesc} required textarea placeholder="Size 30, worn twice, small mark on inner hem. Selling because it doesn't fit." />
+          <Field
+            label="Title"
+            value={title}
+            onChange={setTitle}
+            required
+            placeholder="Vintage Levi's 501, dark wash"
+          />
+          <Field
+            label="Description"
+            value={desc}
+            onChange={setDesc}
+            required
+            textarea
+            placeholder="Size 30, worn twice, small mark on inner hem. Selling because it doesn't fit."
+          />
 
           <div className="grid gap-8 md:grid-cols-2">
             <div>
               <p className="eyebrow">Category</p>
-              <select value={category} onChange={(e) => setCategory(e.target.value)}
-                className="mt-2 w-full border-b border-ink/40 bg-transparent py-2 outline-none focus:border-ink">
-                {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="mt-2 w-full border-b border-ink/40 bg-transparent py-2 outline-none focus:border-ink"
+              >
+                {CATEGORIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
               </select>
             </div>
-            <Field label="Price (₹)" value={price} onChange={setPrice} required type="number" min={0} placeholder="1400" />
+            <Field
+              label="Price (₹)"
+              value={price}
+              onChange={setPrice}
+              required
+              type="number"
+              min={0}
+              placeholder="1400"
+            />
           </div>
 
           <div className="grid gap-8 md:grid-cols-2">
-            <Field label="Location" value={location} onChange={setLocation} required placeholder="Mumbai" />
-            <Field label="Brand (optional)" value={brand} onChange={setBrand} placeholder="Levi's" />
+            <Field
+              label="Location"
+              value={location}
+              onChange={setLocation}
+              required
+              placeholder="Mumbai"
+            />
+            <Field
+              label="Brand (optional)"
+              value={brand}
+              onChange={setBrand}
+              placeholder="Levi's"
+            />
           </div>
 
           <div className="flex items-center gap-6">
-            <button disabled={busy} className="bg-ink px-8 py-4 text-sm uppercase tracking-[0.2em] text-paper transition-colors hover:bg-primary disabled:opacity-50">
+            <button
+              disabled={busy}
+              className="bg-ink px-8 py-4 text-sm uppercase tracking-[0.2em] text-paper transition-colors hover:bg-primary disabled:opacity-50"
+            >
               {busy ? "Posting…" : "Post listing →"}
             </button>
-            <Link to="/" className="text-sm text-ink-soft hover:text-ink">Cancel</Link>
+            <Link to="/" className="text-sm text-ink-soft hover:text-ink">
+              Cancel
+            </Link>
           </div>
         </form>
       </div>
@@ -115,7 +189,10 @@ function Sell() {
 }
 
 type FieldProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "value"> & {
-  label: string; value: string; onChange: (v: string) => void; textarea?: boolean;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  textarea?: boolean;
 };
 function Field({ label, value, onChange, textarea, ...rest }: FieldProps) {
   return (
@@ -123,15 +200,20 @@ function Field({ label, value, onChange, textarea, ...rest }: FieldProps) {
       <span className="eyebrow">{label}</span>
       {textarea ? (
         <textarea
-          value={value} onChange={(e) => onChange(e.target.value)}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
           rows={5}
           placeholder={rest.placeholder as string | undefined}
           required={rest.required}
           className="mt-2 w-full resize-none border-b border-ink/40 bg-transparent py-2 outline-none focus:border-ink"
         />
       ) : (
-        <input {...rest} value={value} onChange={(e) => onChange(e.target.value)}
-          className="mt-2 w-full border-b border-ink/40 bg-transparent py-2 outline-none focus:border-ink" />
+        <input
+          {...rest}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="mt-2 w-full border-b border-ink/40 bg-transparent py-2 outline-none focus:border-ink"
+        />
       )}
     </label>
   );

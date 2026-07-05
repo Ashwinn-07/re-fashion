@@ -20,7 +20,9 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <p className="eyebrow">404 · nothing here</p>
         <h1 className="display mt-4 text-6xl">Lost in the racks.</h1>
-        <p className="mt-4 text-ink-soft">The page you're looking for has already been sold, or never existed.</p>
+        <p className="mt-4 text-ink-soft">
+          The page you're looking for has already been sold, or never existed.
+        </p>
         <Link to="/" className="mt-8 inline-block border-b border-ink pb-1 text-sm tracking-wide">
           Return home →
         </Link>
@@ -44,10 +46,17 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         <p className="mt-4 text-ink-soft text-sm">Try again, or head back home.</p>
         <div className="mt-8 flex justify-center gap-6 text-sm">
           <button
-            onClick={() => { router.invalidate(); reset(); }}
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
             className="border-b border-ink pb-1"
-          >Try again</button>
-          <a href="/" className="border-b border-ink pb-1">Go home</a>
+          >
+            Try again
+          </button>
+          <a href="/" className="border-b border-ink pb-1">
+            Go home
+          </a>
         </div>
       </div>
     </div>
@@ -59,10 +68,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Rewear — buy and sell pre-loved fashion" },
-      { name: "description", content: "A quiet marketplace for second-hand clothing. Post it, browse it, message the seller, close the deal." },
-      { property: "og:title", content: "Rewear — buy and sell pre-loved fashion" },
-      { property: "og:description", content: "A quiet marketplace for second-hand clothing. Post it, browse it, message the seller, close the deal." },
+      { title: "Refyt buy and sell pre-loved fashion" },
+      {
+        name: "description",
+        content:
+          "A quiet marketplace for second-hand clothing. Post it, browse it, message the seller, close the deal.",
+      },
+      { property: "og:title", content: "Refyt buy and sell pre-loved fashion" },
+      {
+        property: "og:description",
+        content:
+          "A quiet marketplace for second-hand clothing. Post it, browse it, message the seller, close the deal.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

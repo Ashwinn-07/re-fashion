@@ -27,11 +27,12 @@ function AuthPage() {
     try {
       if (mode === "signup") {
         const { error } = await supabase.auth.signUp({
-          email, password,
+          email,
+          password,
           options: { data: { name }, emailRedirectTo: window.location.origin },
         });
         if (error) throw error;
-        toast.success("Welcome to rewear.");
+        toast.success("Welcome to Refyt.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -48,12 +49,16 @@ function AuthPage() {
     <div className="min-h-screen bg-background">
       <div className="mx-auto grid min-h-screen max-w-[1400px] md:grid-cols-2">
         <div className="hidden border-r border-rule p-10 md:flex md:flex-col md:justify-between">
-          <Link to="/" className="display text-2xl">rewear<span className="text-primary">.</span></Link>
+          <Link to="/" className="display text-2xl">
+            Refyt<span className="text-primary">.</span>
+          </Link>
           <div>
             <p className="eyebrow">Manifesto</p>
             <p className="display mt-4 text-4xl leading-tight">
-              Nothing new.<br/>
-              Everything <em className="italic">worth</em><br/>
+              Nothing new.
+              <br />
+              Everything <em className="italic">worth</em>
+              <br />
               wearing again.
             </p>
           </div>
@@ -62,7 +67,9 @@ function AuthPage() {
 
         <div className="flex items-center justify-center p-8 md:p-16">
           <form onSubmit={submit} className="w-full max-w-sm">
-            <Link to="/" className="display mb-8 inline-block text-xl md:hidden">rewear<span className="text-primary">.</span></Link>
+            <Link to="/" className="display mb-8 inline-block text-xl md:hidden">
+              Refyt<span className="text-primary">.</span>
+            </Link>
             <p className="eyebrow">{mode === "signin" ? "Members" : "Join"}</p>
             <h1 className="display mt-2 text-4xl">
               {mode === "signin" ? "Sign in." : "Create account."}
@@ -72,8 +79,23 @@ function AuthPage() {
               {mode === "signup" && (
                 <Field label="Name" value={name} onChange={setName} required autoComplete="name" />
               )}
-              <Field label="Email" value={email} onChange={setEmail} required type="email" autoComplete="email" />
-              <Field label="Password" value={password} onChange={setPassword} required type="password" minLength={6} autoComplete={mode === "signup" ? "new-password" : "current-password"} />
+              <Field
+                label="Email"
+                value={email}
+                onChange={setEmail}
+                required
+                type="email"
+                autoComplete="email"
+              />
+              <Field
+                label="Password"
+                value={password}
+                onChange={setPassword}
+                required
+                type="password"
+                minLength={6}
+                autoComplete={mode === "signup" ? "new-password" : "current-password"}
+              />
             </div>
 
             <button
@@ -85,8 +107,11 @@ function AuthPage() {
 
             <p className="mt-8 text-sm text-ink-soft">
               {mode === "signin" ? "New here? " : "Already a member? "}
-              <button type="button" onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-                className="border-b border-ink pb-0.5 text-ink">
+              <button
+                type="button"
+                onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
+                className="border-b border-ink pb-0.5 text-ink"
+              >
                 {mode === "signin" ? "Create an account" : "Sign in"}
               </button>
             </p>
@@ -98,7 +123,9 @@ function AuthPage() {
 }
 
 type FieldProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "value"> & {
-  label: string; value: string; onChange: (v: string) => void;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
 };
 function Field({ label, value, onChange, ...rest }: FieldProps) {
   return (

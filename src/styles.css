@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Rewear — thrift marketplace design system.
+ * Refyt thrift marketplace design system.
  * Warm paper background, deep ink text, one terracotta accent.
  * Fraunces (variable serif) for display, Inter for body.
  */
@@ -94,7 +94,11 @@
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
   }
-  h1, h2, h3, h4, h5 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
     font-family: var(--font-display);
     font-weight: 400;
     letter-spacing: -0.02em;
